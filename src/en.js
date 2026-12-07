@@ -95,6 +95,8 @@ export const EN = {
   'Anneannemin Ekmekleri sitesinin tam sayfa görünümü': 'Full-page view of the Anneannemin Ekmekleri site',
   "Ev yapımı ekşi mayalı ekmekler için tanıtım ve WhatsApp'tan sipariş sitesi.": 'A showcase and WhatsApp ordering site for homemade sourdough bread.',
   'Siteyi aç': 'Open site',
+  'Myzen Tekstil sitesinin tam sayfa görünümü': 'Full-page view of the Myzen Tekstil site',
+  'Toptan (Myzen) ve perakende (Forum Çarşıpazar) satış yapan bir giyim üreticisi için iki markalı site: marka seçim ekranı, showroom, mağaza listesi, iletişim formu.': 'A two-brand site for a clothing manufacturer that sells wholesale (Myzen) and retail (Forum Çarşıpazar): brand picker, showroom, store list, contact form.',
   'Foam Club sitesinin tam sayfa görünümü': 'Full-page view of the Foam Club site',
   "Bostanlı'da gece 2'ye kadar açık bir kahve dükkânı için site: kaydırdıkça dolan bardak animasyonları, etkinlikler, menü, yol tarifi.": 'A site for a coffee shop in Bostanlı open until 2 a.m.: cups that fill as you scroll, events, menu, directions.',
   'Local Hair Studio sitesinin tam sayfa görünümü': 'Full-page view of the Local Hair Studio site',
