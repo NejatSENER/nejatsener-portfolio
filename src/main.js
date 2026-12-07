@@ -81,7 +81,6 @@ const COPY = {
 };
 const IDLE_BORED = 25000;
 const IDLE_HOLD = 4000;
-const STORE = 'pf-mode';
 
 const $ = (s) => document.querySelector(s);
 const hero = $('.hero');
@@ -104,12 +103,6 @@ let seq = 0;
 let front = 0;
 let queue = Promise.resolve();
 const blobs = new Map();
-
-const store = {
-  get: () => { try { return localStorage.getItem(STORE); } catch { return null; } },
-  set: (v) => { try { localStorage.setItem(STORE, v); } catch {} },
-  clear: () => { try { localStorage.removeItem(STORE); } catch {} },
-};
 
 // ---------- media ----------
 const fileOf = (n) => `/v2/${SIZE}/${n}.mp4`;
@@ -462,7 +455,6 @@ function applyMode(m, animate) {
 }
 
 function choose(m) {
-  store.set(m);
   closeBubble();
   applyMode(m, true);
   const target = OUTFIT[m];
@@ -530,13 +522,10 @@ function main() {
     requestAnimationFrame(() => ScrollTrigger.refresh());
   });
   const params = new URLSearchParams(location.search);
-  if (params.has('reset')) store.clear();
+  // the mode is not remembered: every visit asks again; drop the key older versions saved
+  try { localStorage.removeItem('pf-mode'); } catch {}
   const param = { hire: 'hire', client: 'client' }[params.get('for')];
-  const saved = param || store.get();
-  if (saved && COPY[saved]) {
-    applyMode(saved, false);
-    if (param) store.set(param);
-  }
+  if (param) applyMode(param, false);
   if (!mode) { orderSections('look'); applyCopy('hire', false); }
   outfit = mode ? OUTFIT[mode] : 'casual';
   document.documentElement.dataset.outfit = outfit;
